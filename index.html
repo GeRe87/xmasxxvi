@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06192b">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Die 24 Siegel · Das Finale</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/stern.svg">
+  <link rel="preload" href="./assets/nacht.webp" as="image">
+  <link rel="preload" href="./assets/garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./stil.css">
+  <script defer src="./runen.js"></script>
+  <script defer src="./fireworks.js"></script>
+  <script defer src="./spiel.js"></script>
+</head>
+<body>
+  <div id="landscape" aria-hidden="true"></div>
+  <div id="snow" aria-hidden="true"></div>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="star" viewBox="0 0 40 40">
+        <path d="m20 1 3.5 15.5L39 20l-15.5 3.5L20 39l-3.5-15.5L1 20l15.5-3.5z" fill="currentColor"/>
+        <path d="m8 8 12 9 12-9-9 12 9 12-12-9-12 9 9-12z" fill="currentColor"/>
+      </symbol>
+      <symbol id="ornament" viewBox="0 0 220 54">
+        <g fill="none" stroke="currentColor" stroke-width=".92">
+          <circle cx="110" cy="27" r="16"/><circle cx="110" cy="27" r="19.3" stroke-dasharray="1 3"/>
+          <path d="M110 1 116 21 136 27 116 33 110 53 104 33 84 27 104 21Z"/>
+          <path d="M4 27H65M71 27H84M136 27H149M155 27H216"/>
+          <path d="m65 27 3-3 3 3-3 3zM149 27l3-3 3 3-3 3Z"/>
+        </g>
+        <use href="#star" x="92" y="9" width="36" height="36"/>
+        <g fill="currentColor"><circle cx="4" cy="27" r="1.6"/><circle cx="216" cy="27" r="1.6"/></g>
+      </symbol>
+      <symbol id="corner" viewBox="0 0 64 64">
+        <g stroke="currentColor" fill="none" stroke-width="1.1">
+          <path d="M4 51V22L22 4H51M11 46V19L19 11H46"/>
+          <path d="M17 25 9 17 17 9 25 17ZM4 37l7-7m26-26-7 7"/>
+        </g>
+        <use href="#star" x="9.5" y="9.5" width="15" height="15"/>
+      </symbol>
+      <symbol id="undo" viewBox="0 0 24 24"><path d="m8 5-5 5 5 5M3 10h11a6 6 0 0 1 6 6v2"/></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M3.3 10A9 9 0 1 1 5 17M3 4v6h6"/></symbol>
+      <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.1"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12.5 12.2 12 13 12 14m0 3h.01"/></symbol>
+    </defs>
+  </svg>
+  <main>
+    <section id="game" aria-labelledby="title">
+      <header>
+        <svg class="crest" viewBox="0 0 220 54" aria-hidden="true"><use href="#ornament"/></svg>
+        <h1 id="title">Die <span>24</span> Siegel</h1>
+        <p id="subtitle">Ziehe die Runen in die Felder, Zeile für Zeile.</p>
+      </header>
+      <div id="board" role="group" aria-label="Lösungsfeld mit drei Zeilen">
+        <svg class="frame" viewBox="0 0 340 340" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="1" d="M43 4H297M336 43V297M297 336H43M4 297V43"/>
+          <path fill="none" stroke="currentColor" opacity=".58" stroke-width=".7" d="M43 11H297M329 43V297M297 329H43M11 297V43"/>
+          <g id="edge">
+            <use href="#corner" width="64" height="64"/>
+            <path d="m162 7.5 8-6 8 6-8 6Z" fill="#102b3e" stroke="currentColor" stroke-width="1"/>
+            <path d="m167 7.5 3-3 3 3-3 3Z" fill="currentColor"/>
+          </g>
+          <use href="#edge" transform="rotate(90 170 170)"/>
+          <use href="#edge" transform="rotate(180 170 170)"/>
+          <use href="#edge" transform="rotate(270 170 170)"/>
+        </svg>
+        <div id="slots"></div>
+      </div>
+      <div class="bank">
+        <div class="divider" id="runes-label"><span></span>Runen<span></span></div>
+        <div id="tray" role="group" aria-labelledby="runes-label"></div>
+      </div>
+      <div class="tools">
+        <button id="undoBtn" type="button" disabled><svg aria-hidden="true"><use href="#undo"/></svg>Rückgängig</button>
+        <button id="clearBtn" type="button" disabled><svg aria-hidden="true"><use href="#reset"/></svg>Leeren</button>
+        <button id="helpBtn" aria-haspopup="dialog" type="button"><svg aria-hidden="true"><use href="#info"/></svg>Hilfe</button>
+      </div>
+      <noscript>Bitte aktiviere JavaScript, um die Runen einzusetzen.</noscript>
+    </section>
+    <section id="win" aria-labelledby="congrats" hidden>
+      <svg class="crest" viewBox="0 0 220 54" aria-hidden="true"><use href="#ornament"/></svg>
+      <p>Alle 24 Siegel sind gelöst.</p>
+      <h1 id="congrats" tabindex="-1">Frohe Weihnachten!</h1>
+      <div id="reward" aria-hidden="true"></div>
+      <button id="again" class="primary" type="button">Feuerwerk wiederholen</button>
+      <button id="restart" class="plain" type="button">Neu beginnen</button>
+    </section>
+  </main>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="sr" id="state" role="status" aria-live="polite"></div>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <form method="dialog">
+      <svg class="crest" viewBox="0 0 220 54" aria-hidden="true"><use href="#ornament"/></svg>
+      <h2 id="helpTitle">So setzt du die Runen</h2>
+      <p>Beginne oben links und lies jede Zeile von links nach rechts.</p>
+      <p>Ziehe eine Rune ins Feld oder tippe zuerst die Rune und dann ein Feld an. Du kannst dieselbe Rune mehrmals verwenden.</p>
+      <p>Tippe auf eine gesetzte Rune, um sie zu entfernen. Ziehe sie auf ein anderes Feld, um die beiden Plätze zu tauschen.</p>
+      <p>Wenn alle neun Felder belegt sind, prüft sich das Siegel von selbst.</p>
+      <button class="primary" autofocus>Weiterspielen</button>
+    </form>
+  </dialog>
+</body>
+</html>
