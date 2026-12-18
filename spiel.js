@@ -118,7 +118,7 @@
     $('win').hidden = false;
     $('congrats').focus({preventScroll:true});
     announce('Geschafft! Alle 24 Siegel sind gelöst.');
-    stopShow = window.celebrate($('sky'));
+    showFireworks();
   }
 
   function activate(el) {
@@ -264,7 +264,15 @@
       if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) $('help').close();
     }
   });
-  $('again').onclick = () => { stopShow(); stopShow = window.celebrate($('sky')); };
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  function showFireworks(manual = false) {
+    stopShow();
+    const still = motion.matches && !manual;
+    $('again').textContent = still ? 'Feuerwerk abspielen' : 'Feuerwerk wiederholen';
+    stopShow = window.celebrate($('sky'), { still });
+  }
+  motion.addEventListener('change', () => { if (solved) showFireworks(); });
+  $('again').onclick = () => showFireworks(true);
   $('restart').onclick = () => {
     stopShow();
     solved = false;
@@ -276,7 +284,7 @@
     render();
     choices[0].focus({preventScroll:true});
   };
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!motion.matches) {
     for (let i=0; i<56; i++) {
       const snow = document.createElement('i');
       const size = .9 + Math.random() * 2.2;

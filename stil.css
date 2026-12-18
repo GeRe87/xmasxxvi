@@ -141,14 +141,21 @@ dialog h2{font-size:32px;text-align:center;margin:10px 0 20px}
 dialog p{font-size:15px;line-height:1.55;margin-bottom:12px}
 .primary{border-radius:100px;border:1px solid #ffe6af;background:linear-gradient(#ffebbb,#e6bf78);
  color:#132735;font-size:15px;font-weight:750;min-height:46px;padding:10px 26px;display:block;margin:24px auto 0;box-shadow:0 5px 25px #0003}
-#win{position:relative;z-index:3;isolation:isolate;text-shadow:0 2px 18px #021322;animation:open .8s ease-out}
-@keyframes open{from{transform:translateY(12px);opacity:0}}
-#win::before{content:"";position:absolute;z-index:-1;inset:-12% 0;background:radial-gradient(closest-side,#001324e3,#00142580 64%,transparent)}
-#win h1{font-size:clamp(44px,7vw,98px);margin:6px auto 0;line-height:1.03;outline:none}
-#win p{font-size:clamp(16px,2vw,20px);margin-top:20px;color:#ffe2ab}
+#win{
+  position:relative;z-index:3;isolation:isolate;align-self:end;
+  margin-bottom:clamp(0px,calc(15svh - 68px),112px);
+  text-shadow:0 2px 5px #031525,0 1px 18px #031627;
+}
+#win::before{content:"";position:absolute;z-index:-1;inset:-14% 0 -4%;background:radial-gradient(closest-side,#001324ed,#00142595 64%,transparent)}
+#win .crest{width:clamp(114px,20svh,184px);animation:open .65s ease-out both}
+#win h1{font-size:clamp(30px,min(11.25vw,8.35svh),84px);margin:5px auto 0;line-height:1.03;outline:none;animation:open .95s .4s ease-out both}
+#win p{font-size:clamp(15px,2.2svh,20px);margin-top:clamp(5px,1.3svh,14px);color:#ffe2ab;animation:open .8s .18s ease-out both}
+#win .primary{margin-top:clamp(16px,3.8svh,36px)}
 #win .plain{margin-top:7px}
-#reward{display:flex;justify-content:center;gap:clamp(3px,.55vw,8px);margin:32px auto 16px}
-#reward .piece{position:relative;width:clamp(28px,8.5vw,53px);aspect-ratio:1}
+#win button{animation:open .7s .9s ease-out backwards}
+#reward{display:flex;justify-content:center;gap:clamp(3px,.55vw,8px);margin:clamp(15px,2.6svh,27px) auto 0}
+#reward .piece{position:relative;width:min(8.5vw,6svh,50px);aspect-ratio:1;animation:open .6s .68s ease-out both}
+@keyframes open{from{transform:translateY(16px);opacity:0}}
 @media (max-aspect-ratio: 13/10){
   #landscape{background-size:cover,cover,auto 100%;background-position:center,center,calc(17.5% - 8.5vw) center}
 }
@@ -179,7 +186,10 @@ dialog p{font-size:15px;line-height:1.55;margin-bottom:12px}
   .tools{grid-column:2;margin:0}
   .tools button{font-size:12px}
   #win p{margin:0}
-  #reward{margin:16px 0}
+  #win h1{font-size:clamp(25px,7.8svh,44px)}
+  #win .plain{margin-top:0}
+  #reward{margin:10px 0 6px}
+  #reward .piece{width:min(7svh,36px)}
   #win .primary{margin-top:8px}
 }
 @media(prefers-reduced-motion:reduce){
