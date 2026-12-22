@@ -111,9 +111,12 @@
              flight: Math.min(time, rand(.90, 1.23)), bend: rand(-.058, .058) };
   }
 
-  window.celebrate = function(canvas, { still = false } = {}) {
+  window.celebrate = function(canvas, { still = false, onFinish } = {}) {
     const ctx = canvas.getContext('2d');
-    if (!ctx) return () => {};
+    if (!ctx) {
+      onFinish?.();
+      return () => {};
+    }
     const shells = score.map(shell);
     const gold = light('gold'), ice = light('ice');
     let w, h, radius, pen, portrait;
@@ -278,7 +281,11 @@
       if (stopped) return;
       if (previous !== null) elapsed += Math.min(.09, Math.max(0, (now-previous)/1000));
       previous = now;
-      if (elapsed >= score[score.length-1][0]+3.5) return stop();
+      if (elapsed >= score[score.length-1][0]+3.5) {
+        stop();
+        onFinish?.();
+        return;
+      }
       draw(elapsed);
       frame = requestAnimationFrame(tick);
     }
@@ -290,7 +297,9 @@
 
     window.addEventListener('resize', resize);
     resize();
-    if (!still) {
+    if (still) {
+      onFinish?.();
+    } else {
       document.addEventListener('visibilitychange', visibility);
       visibility();
     }

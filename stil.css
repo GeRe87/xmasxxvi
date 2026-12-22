@@ -32,7 +32,7 @@ body{isolation:isolate;overscroll-behavior-y:none}
 }
 @keyframes snowfall{to{transform:translate(5vw,110vh)}}
 .defs,.sr{position:absolute;top:0;left:0;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
-main{min-height:100svh;display:grid;place-items:center;position:relative;
+main{min-height:100svh;display:grid;grid-template-rows:1fr auto;place-items:center;position:relative;
   padding:max(15px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom))}
 #game,#win{text-align:center;width:100%;display:flex;flex-direction:column;align-items:center}
 header{filter:drop-shadow(0 1px 5px #001224)}
@@ -141,7 +141,17 @@ dialog h2{font-size:32px;text-align:center;margin:10px 0 20px}
 dialog p{font-size:15px;line-height:1.55;margin-bottom:12px}
 .primary{border-radius:100px;border:1px solid #ffe6af;background:linear-gradient(#ffebbb,#e6bf78);
  color:#132735;font-size:15px;font-weight:750;min-height:46px;padding:10px 26px;display:block;margin:24px auto 0;box-shadow:0 5px 25px #0003}
+#clue{
+  grid-row:1;position:relative;z-index:3;isolation:isolate;text-align:center;
+  font:600 clamp(23px,min(8.7vw,6.6svh),68px)/1.14 Siegel,Georgia,serif;
+  color:#fff1d3;text-shadow:0 2px 6px #001021,0 0 18px #011426;
+  animation:open 1.3s ease-out both;
+}
+#clue::before{content:"";position:absolute;inset:-40% -9%;z-index:-1;background:radial-gradient(closest-side,#021428ed,#021428cc 76%,transparent)}
+#clue svg{display:block;width:2.6em;margin:0 auto .23em;color:var(--gold);filter:drop-shadow(0 0 8px #fc83ac55)}
+#clue span span{color:#ffa8cf;text-shadow:0 0 20px #ff568680,0 2px 6px #001021}
 #win{
+  grid-row:2;
   position:relative;z-index:3;isolation:isolate;align-self:end;
   margin-bottom:clamp(0px,calc(15svh - 68px),112px);
   text-shadow:0 2px 5px #031525,0 1px 18px #031627;
@@ -155,7 +165,7 @@ dialog p{font-size:15px;line-height:1.55;margin-bottom:12px}
 #win button{animation:open .7s .9s ease-out backwards}
 #reward{display:flex;justify-content:center;gap:clamp(3px,.55vw,8px);margin:clamp(15px,2.6svh,27px) auto 0}
 #reward .piece{position:relative;width:min(8.5vw,6svh,50px);aspect-ratio:1;animation:open .6s .68s ease-out both}
-@keyframes open{from{transform:translateY(16px);opacity:0}}
+@keyframes open{from{transform:translateY(12px);opacity:0}}
 @media (max-aspect-ratio: 13/10){
   #landscape{background-size:cover,cover,auto 100%;background-position:center,center,calc(17.5% - 8.5vw) center}
 }
@@ -195,4 +205,5 @@ dialog p{font-size:15px;line-height:1.55;margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   #snow{display:none}
+  main:has(#clue:not([hidden])) + #sky{opacity:.55}
 }

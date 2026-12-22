@@ -267,14 +267,19 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   function showFireworks(manual = false) {
     stopShow();
+    $('clue').hidden = true;
     const still = motion.matches && !manual;
     $('again').textContent = still ? 'Feuerwerk abspielen' : 'Feuerwerk wiederholen';
-    stopShow = window.celebrate($('sky'), { still });
+    stopShow = window.celebrate($('sky'), { still, onFinish() {
+      $('clue').hidden = false;
+      announce($('clue').textContent.trim());
+    }});
   }
   motion.addEventListener('change', () => { if (solved) showFireworks(); });
   $('again').onclick = () => showFireworks(true);
   $('restart').onclick = () => {
     stopShow();
+    $('clue').hidden = true;
     solved = false;
     moves.length = 0;
     board = empty();
